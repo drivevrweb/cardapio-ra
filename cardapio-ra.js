@@ -1,0 +1,48 @@
+//vr-theme-vrweb/cardapio-ra/cardapio-ra.js
+(function () {
+    var raiz = document.querySelector('[data-cardapio-ra]');
+    if (!raiz || raiz.getAttribute('data-cardapio-ra-pronto')) return;
+    raiz.setAttribute('data-cardapio-ra-pronto', '1');
+    if (!window.customElements || !customElements.get('model-viewer')) {
+        var s = document.createElement('script');
+        s.type = 'module';
+        s.src = 'https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js';
+        document.head.appendChild(s);
+    }
+    var itens = [
+        { slug: 'lanche', nome: 'X-Tudo da Casa', preco: 'R$ 34,90', selo: '🔥 MAIS PEDIDO', desc: 'Pão brioche, 2 carnes, queijo, bacon, alface, tomate, cebola roxa e molho especial.', selos: ['👤 Serve 1 pessoa', '🕒 15–20 min', '📏 15 cm de verdade'] },
+        { slug: 'pizza', nome: 'Pizza Pepperoni', preco: 'R$ 59,90', selo: '🍕 30 CM', desc: 'Massa artesanal, molho de tomate, muçarela e pepperoni crocante.', selos: ['👥 Serve 2–3 pessoas', '🕒 25–30 min', '📏 30 cm de verdade'] },
+        { slug: 'batata', nome: 'Batata Frita', preco: 'R$ 24,90', selo: '🍟 PORÇÃO', desc: 'Batata crocante por fora, macia por dentro, com sal e páprica.', selos: ['👥 Serve 2 pessoas', '🕒 10–15 min', '📏 Porção de verdade'] },
+        { slug: 'hotdog', nome: 'Hot Dog da Casa', preco: 'R$ 19,90', selo: '🌭 CLÁSSICO', desc: 'Pão macio, salsicha grelhada, molho especial e batata palha.', selos: ['👤 Serve 1 pessoa', '🕒 10 min', '📏 20 cm de verdade'] },
+        { slug: 'refrigerante', nome: 'Refrigerante Lata', preco: 'R$ 7,00', selo: '🥤 GELADO', desc: 'Lata de 350 ml, servida bem gelada.', selos: ['👤 Serve 1 pessoa', '🕒 Na hora', '📏 Lata de verdade'] }
+    ];
+    var modelo = raiz.querySelector('[data-cardapio-ra-modelo]');
+    var aviso = raiz.querySelector('[data-cardapio-ra-aviso]');
+    var caixa = raiz.querySelector('[data-cardapio-ra-itens]');
+    function mostrar(item, botao) {
+        modelo.src = raiz.getAttribute('data-modelo-base') + item.slug + '.glb?v=2';
+        modelo.alt = 'Modelo 3D de ' + item.nome;
+        raiz.querySelector('[data-cardapio-ra-nome]').textContent = item.nome;
+        raiz.querySelector('[data-cardapio-ra-preco]').textContent = item.preco;
+        raiz.querySelector('[data-cardapio-ra-desc]').textContent = item.desc;
+        raiz.querySelector('[data-cardapio-ra-selo]').textContent = item.selo;
+        raiz.querySelector('[data-cardapio-ra-selos]').innerHTML = item.selos.map(function (t) { return '<span>' + t + '</span>'; }).join('');
+        aviso.hidden = true;
+        caixa.querySelectorAll('button').forEach(function (b) { b.classList.toggle('div-cardapio-ra-item-ativo', b === botao); });
+    }
+    itens.forEach(function (item, i) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'div-cardapio-ra-item';
+        b.textContent = item.nome;
+        b.addEventListener('click', function () { mostrar(item, b); });
+        caixa.appendChild(b);
+        if (i === 0) mostrar(item, b);
+    });
+    raiz.querySelector('[data-cardapio-ra-ar]').addEventListener('click', function () {
+        if (modelo.canActivateAR) { modelo.activateAR().catch(function () { aviso.hidden = false; }); }
+        else { aviso.hidden = false; aviso.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    });
+    modelo.addEventListener('ar-status', function (e) { if (e.detail.status === 'failed') aviso.hidden = false; });
+    raiz.querySelector('[data-cardapio-ra-garcom]').addEventListener('click', function () { alert('Garçom chamado para a Mesa 12! (protótipo)'); });
+})();
