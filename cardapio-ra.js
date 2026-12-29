@@ -45,7 +45,7 @@
     raiz.querySelector('[data-cardapio-ra-ar]').addEventListener('click', function () {
         modelo.setAttribute('ar-modes', 'webxr scene-viewer quick-look');
         aviso.hidden = true;
-        if (modelo.canActivateAR) { modelo.activateAR().catch(function () { aviso.hidden = false; }); }
+        if (modelo.canActivateAR) { modelo.activateAR().catch(function (e) { aviso.hidden = false; dizer('Erro ao abrir AR: ' + (e && e.message ? e.message : e)); }); }
         else { aviso.hidden = false; aviso.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
     });
     raiz.querySelector('[data-cardapio-ra-ar2]').addEventListener('click', function () {
@@ -56,6 +56,21 @@
             encodeURIComponent(location.href) + ';end;';
         location.href = intent;
     });
-    modelo.addEventListener('ar-status', function (e) { if (e.detail.status === 'failed') aviso.hidden = false; });
+    var diag = raiz.querySelector('[data-cardapio-ra-diag]');
+    function dizer(t) { if (diag) diag.textContent = t; }
+    var ua = navigator.userAgent;
+    var navegador = /; wv\)/.test(ua) ? 'navegador interno de aplicativo' : (/Chrome\//.test(ua) ? 'Chrome' : 'outro navegador');
+    dizer('Abrindo em: ' + navegador + ' • conferindo AR…');
+    if (navigator.xr && navigator.xr.isSessionSupported) {
+        navigator.xr.isSessionSupported('immersive-ar').then(function (ok) {
+            dizer('Abrindo em: ' + navegador + ' • AR no navegador: ' + (ok ? 'sim' : 'não') + ' • botão AR: ' + (modelo.canActivateAR ? 'pronto' : 'indisponível'));
+        }).catch(function () { dizer('Abrindo em: ' + navegador + ' • AR no navegador: erro ao conferir'); });
+    } else {
+        dizer('Abrindo em: ' + navegador + ' • AR no navegador: não suportado aqui');
+    }
+    modelo.addEventListener('ar-status', function (e) {
+        dizer('Status do AR: ' + e.detail.status);
+        if (e.detail.status === 'failed') aviso.hidden = false;
+    });
     raiz.querySelector('[data-cardapio-ra-garcom]').addEventListener('click', function () { alert('Garçom chamado para a Mesa 12! (protótipo)'); });
 })();
