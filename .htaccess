@@ -1,2 +1,5 @@
 RewriteEngine On
 RewriteRule ^modelo/([a-z-]+)\.glb$ modelo.php?item=$1 [L,QSA]
+<FilesMatch "\.(html|js|css)$">
+Header set Cache-Control "no-cache, must-revalidate"
+</FilesMatch>
