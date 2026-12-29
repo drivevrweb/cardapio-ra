@@ -20,7 +20,7 @@
     var aviso = raiz.querySelector('[data-cardapio-ra-aviso]');
     var caixa = raiz.querySelector('[data-cardapio-ra-itens]');
     function mostrar(item, botao) {
-        modelo.src = raiz.getAttribute('data-modelo-base') + item.slug + '.glb';
+        modelo.src = raiz.getAttribute('data-modelo-base') + item.slug + '.glb?v=7';
         modelo.alt = 'Modelo 3D de ' + item.nome;
         raiz.querySelector('[data-cardapio-ra-nome]').textContent = item.nome;
         raiz.querySelector('[data-cardapio-ra-preco]').textContent = item.preco;
@@ -49,7 +49,7 @@
         else { aviso.hidden = false; aviso.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
     });
     raiz.querySelector('[data-cardapio-ra-ar2]').addEventListener('click', function () {
-        var arquivo = new URL(raiz.getAttribute('data-modelo-base') + itemAtual.slug + '.glb', location.href).href;
+        var arquivo = new URL(raiz.getAttribute('data-modelo-base') + itemAtual.slug + '.glb?v=7', location.href).href;
         var intent = 'intent://arvr.google.com/scene-viewer/1.0?file=' + encodeURIComponent(arquivo) +
             '&mode=ar_only&resizable=false&title=' + encodeURIComponent(itemAtual.nome) +
             '#Intent;scheme=https;package=com.google.ar.core;action=android.intent.action.VIEW;S.browser_fallback_url=' +
@@ -57,7 +57,7 @@
         location.href = intent;
     });
     raiz.querySelector('[data-cardapio-ra-ar3]').addEventListener('click', function () {
-        var arquivo = new URL(raiz.getAttribute('data-modelo-base') + itemAtual.slug + '.glb', location.href).href;
+        var arquivo = new URL(raiz.getAttribute('data-modelo-base') + itemAtual.slug + '.glb?v=7', location.href).href;
         var intent = 'intent://arvr.google.com/scene-viewer/1.0?file=' + encodeURIComponent(arquivo) +
             '&mode=ar_preferred&resizable=false&title=' + encodeURIComponent(itemAtual.nome) +
             '#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;S.browser_fallback_url=' +
