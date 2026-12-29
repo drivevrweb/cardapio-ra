@@ -39,16 +39,23 @@
         caixa.appendChild(b);
         if (i === 0) mostrar(item, b);
     });
-    function abrirAR(modos) {
-        modelo.setAttribute('ar-modes', modos);
+    var itemAtual = itens[0];
+    var mostrarOriginal = mostrar;
+    mostrar = function (item, botao) { itemAtual = item; mostrarOriginal(item, botao); };
+    raiz.querySelector('[data-cardapio-ra-ar]').addEventListener('click', function () {
+        modelo.setAttribute('ar-modes', 'webxr scene-viewer quick-look');
         aviso.hidden = true;
-        setTimeout(function () {
-            if (modelo.canActivateAR) { modelo.activateAR().catch(function () { aviso.hidden = false; }); }
-            else { aviso.hidden = false; aviso.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
-        }, 350);
-    }
-    raiz.querySelector('[data-cardapio-ra-ar]').addEventListener('click', function () { abrirAR('webxr scene-viewer quick-look'); });
-    raiz.querySelector('[data-cardapio-ra-ar2]').addEventListener('click', function () { abrirAR('scene-viewer quick-look'); });
+        if (modelo.canActivateAR) { modelo.activateAR().catch(function () { aviso.hidden = false; }); }
+        else { aviso.hidden = false; aviso.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    });
+    raiz.querySelector('[data-cardapio-ra-ar2]').addEventListener('click', function () {
+        var arquivo = new URL(raiz.getAttribute('data-modelo-base') + itemAtual.slug + '.glb', location.href).href;
+        var intent = 'intent://arvr.google.com/scene-viewer/1.0?file=' + encodeURIComponent(arquivo) +
+            '&mode=ar_only&resizable=false&title=' + encodeURIComponent(itemAtual.nome) +
+            '#Intent;scheme=https;package=com.google.ar.core;action=android.intent.action.VIEW;S.browser_fallback_url=' +
+            encodeURIComponent(location.href) + ';end;';
+        location.href = intent;
+    });
     modelo.addEventListener('ar-status', function (e) { if (e.detail.status === 'failed') aviso.hidden = false; });
     raiz.querySelector('[data-cardapio-ra-garcom]').addEventListener('click', function () { alert('Garçom chamado para a Mesa 12! (protótipo)'); });
 })();
