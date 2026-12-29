@@ -1,0 +1,29 @@
+/*vr-theme-vrweb/cardapio-ra/cardapio-ra.css*/
+body:has([data-cardapio-ra]) .div-header,body:has([data-cardapio-ra]) .vr-footer,body:has([data-cardapio-ra]) .whatsapp-float-global{display:none}
+.div-conteudo-pagina-cardapio-ra{box-sizing:border-box;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#fdf6ec;color:#2b1a12;min-height:100vh}
+.div-conteudo-pagina-cardapio-ra *{box-sizing:border-box}
+.div-conteudo-pagina-cardapio-ra button{font-family:inherit;outline:none;cursor:pointer}
+.div-cardapio-ra-topo{display:flex;align-items:center;gap:.6rem;padding:.9rem 1rem .4rem;max-width:560px;margin:0 auto}
+.div-cardapio-ra-logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#d92323,#ff7a1a);display:grid;place-items:center;font-size:22px}
+.div-cardapio-ra-topo b{font-size:1.15rem}.div-cardapio-ra-topo small{display:block;color:#8a6a55;font-size:.8rem}
+.div-cardapio-ra-mesa{margin-left:auto;background:#fff;border:1px solid #f0ddc8;padding:.35rem .7rem;border-radius:999px;font-size:.85rem;font-weight:600}
+.div-cardapio-ra-itens{display:flex;gap:.5rem;overflow-x:auto;padding:.7rem 1rem .2rem;max-width:560px;margin:0 auto}
+.div-cardapio-ra-item{flex:0 0 auto;border:1px solid #f0ddc8;background:#fff;border-radius:999px;padding:.55rem .95rem;font-weight:700;color:#2b1a12}
+.div-cardapio-ra-item-ativo{background:linear-gradient(90deg,#e01e1e,#ff5a00);color:#fff;border-color:transparent}
+.div-cardapio-ra-palco{position:relative;margin:.6rem auto 0;max-width:528px;width:calc(100% - 2rem);border-radius:24px;overflow:hidden;background:radial-gradient(120% 120% at 50% 20%,#fff8ee,#f7e3c8);box-shadow:0 10px 30px rgba(120,60,10,.15)}
+.div-cardapio-ra-palco model-viewer{width:100%;height:52vh;min-height:340px;--poster-color:transparent}
+.div-cardapio-ra-selo{position:absolute;top:14px;left:14px;background:#ff4d00;color:#fff;font-weight:800;font-size:.75rem;letter-spacing:.04em;padding:.4rem .7rem;border-radius:999px;z-index:2}
+.div-cardapio-ra-dica{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);background:rgba(43,26,18,.72);color:#fff;font-size:.8rem;padding:.35rem .8rem;border-radius:999px;white-space:nowrap;z-index:2}
+.div-cardapio-ra-aviso{margin:.8rem auto 0;max-width:528px;width:calc(100% - 2rem);background:#fff3d6;border:1px solid #f0d48a;color:#6b5310;border-radius:14px;padding:.7rem .9rem;font-size:.9rem}
+.div-cardapio-ra-info{padding:1.1rem 1rem 7.5rem;max-width:560px;margin:0 auto}
+.div-cardapio-ra-linha{display:flex;align-items:baseline;justify-content:space-between;gap:1rem}
+.div-cardapio-ra-info h1{font-size:1.7rem;margin:0}
+.div-cardapio-ra-preco{color:#d92323;font-size:1.55rem;font-weight:800;white-space:nowrap}
+.div-cardapio-ra-desc{color:#6b4a35;margin:.55rem 0 1rem;line-height:1.45}
+.div-cardapio-ra-selos{display:flex;gap:.5rem;flex-wrap:wrap}
+.div-cardapio-ra-selos span{background:#fff;border:1px solid #f0ddc8;border-radius:999px;padding:.4rem .8rem;font-size:.85rem}
+.div-cardapio-ra-barra{position:fixed;left:0;right:0;bottom:0;padding:.8rem 1rem calc(.8rem + env(safe-area-inset-bottom));background:rgba(253,246,236,.92);backdrop-filter:blur(8px);display:flex;gap:.6rem;max-width:560px;margin:0 auto;z-index:3}
+.div-cardapio-ra-ar{flex:1;border:0;background:linear-gradient(90deg,#e01e1e,#ff5a00);color:#fff;font-size:1.05rem;font-weight:800;padding:1rem;border-radius:999px;box-shadow:0 8px 20px rgba(224,30,30,.35)}
+.div-cardapio-ra-ar:active{transform:scale(.98)}
+.div-cardapio-ra-garcom{border:1px solid #e8cdb0;background:#fff;border-radius:999px;padding:0 1rem;font-weight:700;color:#2b1a12}
+.div-cardapio-ra-credito{text-align:center;color:#b08c6d;font-size:.75rem;padding:0 1rem 1rem}
