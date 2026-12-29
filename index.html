@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VR Cardápio - Cardápio com Realidade Aumentada</title>
+<link rel="stylesheet" href="cardapio-ra.css">
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js"></script>
+</head>
+<body>
+<div class="div-conteudo-pagina-cardapio-ra" data-cardapio-ra data-modelo-base="modelo/">
+<div class="div-cardapio-ra-topo"><div class="div-cardapio-ra-logo">🍔</div><div><b>Sabor &amp; Cia</b><small>Lanchonete • cardápio digital</small></div><div class="div-cardapio-ra-mesa">Mesa 12</div></div>
+<div class="div-cardapio-ra-itens" data-cardapio-ra-itens></div>
+<section class="div-cardapio-ra-palco"><div class="div-cardapio-ra-selo" data-cardapio-ra-selo>🔥 MAIS PEDIDO</div><model-viewer data-cardapio-ra-modelo alt="Modelo 3D do item" camera-controls auto-rotate auto-rotate-delay="1200" rotation-per-second="18deg" shadow-intensity="1" environment-image="neutral" exposure="1.05" ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed" ar-placement="floor"></model-viewer><div class="div-cardapio-ra-dica">Arraste para girar</div></section>
+<p class="div-cardapio-ra-aviso" data-cardapio-ra-aviso hidden>Este aparelho não abriu a realidade aumentada. Sem problema: gire o item em 3D aqui mesmo, ou abra este link no Chrome do Android / Safari do iPhone.</p>
+<main class="div-cardapio-ra-info"><div class="div-cardapio-ra-linha"><h1 data-cardapio-ra-nome></h1><div class="div-cardapio-ra-preco" data-cardapio-ra-preco></div></div><p class="div-cardapio-ra-desc" data-cardapio-ra-desc></p><div class="div-cardapio-ra-selos" data-cardapio-ra-selos></div></main>
+<div class="div-cardapio-ra-barra"><button type="button" class="div-cardapio-ra-ar" data-cardapio-ra-ar>Ver na mesa • AR</button><button type="button" class="div-cardapio-ra-garcom" data-cardapio-ra-garcom>Chamar garçom</button></div>
+<p class="div-cardapio-ra-credito">Protótipo VR Cardápio • modelos 3D de teste</p>
+</div>
+<script src="cardapio-ra.js"></script>
+</body>
+</html>
