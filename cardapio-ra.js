@@ -20,7 +20,7 @@
     var aviso = raiz.querySelector('[data-cardapio-ra-aviso]');
     var caixa = raiz.querySelector('[data-cardapio-ra-itens]');
     function mostrar(item, botao) {
-        modelo.src = raiz.getAttribute('data-modelo-base') + item.slug + '.glb?v=2';
+        modelo.src = raiz.getAttribute('data-modelo-base') + item.slug + '.glb';
         modelo.alt = 'Modelo 3D de ' + item.nome;
         raiz.querySelector('[data-cardapio-ra-nome]').textContent = item.nome;
         raiz.querySelector('[data-cardapio-ra-preco]').textContent = item.preco;
@@ -39,10 +39,16 @@
         caixa.appendChild(b);
         if (i === 0) mostrar(item, b);
     });
-    raiz.querySelector('[data-cardapio-ra-ar]').addEventListener('click', function () {
-        if (modelo.canActivateAR) { modelo.activateAR().catch(function () { aviso.hidden = false; }); }
-        else { aviso.hidden = false; aviso.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
-    });
+    function abrirAR(modos) {
+        modelo.setAttribute('ar-modes', modos);
+        aviso.hidden = true;
+        setTimeout(function () {
+            if (modelo.canActivateAR) { modelo.activateAR().catch(function () { aviso.hidden = false; }); }
+            else { aviso.hidden = false; aviso.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+        }, 350);
+    }
+    raiz.querySelector('[data-cardapio-ra-ar]').addEventListener('click', function () { abrirAR('webxr scene-viewer quick-look'); });
+    raiz.querySelector('[data-cardapio-ra-ar2]').addEventListener('click', function () { abrirAR('scene-viewer quick-look'); });
     modelo.addEventListener('ar-status', function (e) { if (e.detail.status === 'failed') aviso.hidden = false; });
     raiz.querySelector('[data-cardapio-ra-garcom]').addEventListener('click', function () { alert('Garçom chamado para a Mesa 12! (protótipo)'); });
 })();
