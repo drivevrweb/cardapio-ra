@@ -56,6 +56,14 @@
             encodeURIComponent(location.href) + ';end;';
         location.href = intent;
     });
+    raiz.querySelector('[data-cardapio-ra-ar3]').addEventListener('click', function () {
+        var arquivo = new URL(raiz.getAttribute('data-modelo-base') + itemAtual.slug + '.glb', location.href).href;
+        var intent = 'intent://arvr.google.com/scene-viewer/1.0?file=' + encodeURIComponent(arquivo) +
+            '&mode=ar_preferred&resizable=false&title=' + encodeURIComponent(itemAtual.nome) +
+            '#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;S.browser_fallback_url=' +
+            encodeURIComponent(location.href) + ';end;';
+        location.href = intent;
+    });
     var diag = raiz.querySelector('[data-cardapio-ra-diag]');
     function dizer(t) { if (diag) diag.textContent = t; }
     var ua = navigator.userAgent;
