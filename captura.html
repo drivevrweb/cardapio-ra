@@ -10,6 +10,21 @@
 <meta property="og:title" content="VR Cardápio — Seu prato na mesa do cliente, antes do pedido">
 <meta property="og:description" content="O cliente aponta o celular e vê o prato em realidade aumentada sobre a mesa. Sem app. Veja a demo ao vivo.">
 <meta property="og:url" content="https://cardapio-ra.vrweb.com.br/captura.html">
+<meta property="og:image" content="https://cardapio-ra.vrweb.com.br/og-cardapio.svg">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="VR Web">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="VR Cardápio — Seu prato na mesa do cliente, antes do pedido">
+<meta name="twitter:description" content="O cliente aponta o celular e vê o prato em realidade aumentada sobre a mesa. Sem app. Veja a demo ao vivo.">
+<meta name="twitter:image" content="https://cardapio-ra.vrweb.com.br/og-cardapio.svg">
+<link rel="canonical" href="https://cardapio-ra.vrweb.com.br/captura.html">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"O cliente precisa baixar algum aplicativo?","acceptedAnswer":{"@type":"Answer","text":"Não. O VR Cardápio abre direto no navegador do celular, a partir do QR Code. É só escanear e ver o prato em realidade aumentada."}},
+{"@type":"Question","name":"Funciona em qualquer celular?","acceptedAnswer":{"@type":"Answer","text":"A demonstração roda nos navegadores atuais de celulares Android e iPhone com suporte a realidade aumentada."}},
+{"@type":"Question","name":"Serve para o meu tipo de negócio?","acceptedAnswer":{"@type":"Answer","text":"Restaurante, pizzaria, lanchonete, hamburgueria, café ou marmitaria: se você tem pratos que merecem ser vistos, o VR Cardápio mostra."}},
+{"@type":"Question","name":"Como eu começo?","acceptedAnswer":{"@type":"Answer","text":"Veja a demonstração, depois chame no WhatsApp. A gente entende o seu cardápio e monta a experiência com os seus pratos."}}]}
+</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff6a00'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='26' font-weight='900' fill='white' text-anchor='middle'%3EVR%3C/text%3E%3C/svg%3E">
 <style>
 :root{
@@ -300,6 +315,20 @@ body.sem-whats .ctas{grid-template-columns:1fr;max-width:420px}
         <a class="btn btn-demo" href="pizzaria/">Abrir a demo da pizzaria</a>
       </div>
   </div></section>
+  <!-- PROVA -->
+  <section>
+    <div class="wrap">
+      <p class="kicker reveal">Quem faz</p>
+      <h2 class="reveal">Produto da VR Web, de Santa Cruz do Rio Pardo.</h2>
+      <p class="sub reveal">A VR Web já entregou <strong>+30 projetos</strong> de sites e sistemas para negócios da região. O VR Cardápio é a frente de cardápio digital da casa — e a demonstração acima é o produto funcionando, não uma promessa: abra no seu celular e veja o prato na sua mesa.</p>
+      <div class="tags reveal">
+        <span class="tag">+30 projetos entregues</span>
+        <span class="tag">Demo ao vivo, sem cadastro</span>
+        <span class="tag">Atendimento direto com quem faz</span>
+      </div>
+    </div>
+  </section>
+
   <!-- FAQ -->
   <section>
     <div class="wrap">
@@ -343,7 +372,7 @@ body.sem-whats .ctas{grid-template-columns:1fr;max-width:420px}
 <footer>
   <div class="wrap foot">
     <span><strong>VR Cardápio</strong> — um produto VR Web</span>
-    <span>Cardápio digital com realidade aumentada para restaurantes e lanchonetes.</span>
+    <span>Cardápio digital com realidade aumentada para restaurantes e lanchonetes. Tem salão? Veja o <a href="beauty.html" style="text-decoration:underline;font-weight:800">VR Beauty</a>.</span>
   </div>
 </footer>
 
@@ -394,7 +423,9 @@ var CONFIG = {
 
   document.querySelectorAll("[data-whats]").forEach(function (a) {
     if (numero.length >= 12) {
-      a.href = "https://wa.me/" + numero + "?text=" + encodeURIComponent(CONFIG.WHATSAPP_TEXTO);
+      var origem = params.get("utm_source") || params.get("ref") || "";
+      var texto = CONFIG.WHATSAPP_TEXTO + (origem ? " (vim pelo link: " + origem + ")" : "");
+      a.href = "https://wa.me/" + numero + "?text=" + encodeURIComponent(texto);
       a.target = "_blank";
     } else {
       /* Sem numero configurado o botao some: cliente nao pode cair
