@@ -121,6 +121,16 @@ footer{padding:34px 0 110px;border-top:1px solid var(--line);color:var(--muted);
 /* barra fixa mobile */
 .sticky{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:20;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px;background:rgba(24,12,5,.9);border:1px solid var(--line);border-radius:20px;backdrop-filter:blur(12px);box-shadow:0 20px 50px rgba(0,0,0,.5)}
 .sticky .btn{padding:14px 10px;font-size:15px;border-radius:13px}
+.demo-pizza{margin-top:36px;background:linear-gradient(135deg,rgba(255,106,0,.16),rgba(232,58,30,.08));border:1px solid rgba(255,150,60,.4);border-radius:var(--radius);padding:28px 24px}
+.demo-pizza h3{font-size:23px;line-height:1.2;margin-bottom:8px}
+.demo-pizza p{color:var(--muted);font-size:15.5px;max-width:38em}
+.demo-pizza ul{list-style:none;display:grid;gap:8px;margin:18px 0 22px;font-weight:700;font-size:15px}
+.demo-pizza li{display:flex;gap:9px;align-items:flex-start}
+.demo-pizza li svg{width:17px;height:17px;color:var(--amber);flex:none;margin-top:3px}
+.demo-pizza .btn{max-width:420px}
+body.sem-whats [data-whats]{display:none}
+body.sem-whats .sticky{grid-template-columns:1fr}
+body.sem-whats .ctas{grid-template-columns:1fr;max-width:420px}
 .toast{position:fixed;left:50%;bottom:104px;transform:translate(-50%,16px);z-index:30;background:#fff7ee;color:#2a1608;font-weight:800;font-size:14px;padding:13px 18px;border-radius:14px;box-shadow:0 18px 44px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:.25s;max-width:min(92vw,440px);text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
@@ -278,6 +288,18 @@ footer{padding:34px 0 110px;border-top:1px solid var(--line);color:var(--muted);
     </div>
   </section>
 
+  <section style="padding-top:0"><div class="wrap">
+      <div class="demo-pizza reveal" style="margin-top:0">
+        <h3>Tem pizzaria? Veja o pedido se montar sozinho.</h3>
+        <p>Além da realidade aumentada, o VR Cardápio monta o pedido do cliente e entrega pronto no WhatsApp da sua loja — sem aquela conversa longa de &ldquo;qual sabor, qual borda, entrega ou retirada?&rdquo;.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Pizza meio a meio, com preço calculado na hora</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Borda recheada, adicionais e bebida no mesmo pedido</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Nome, endereço e pagamento já preenchidos na mensagem</li>
+        </ul>
+        <a class="btn btn-demo" href="pizzaria/">Abrir a demo da pizzaria</a>
+      </div>
+  </div></section>
   <!-- FAQ -->
   <section>
     <div class="wrap">
@@ -294,11 +316,11 @@ footer{padding:34px 0 110px;border-top:1px solid var(--line);color:var(--muted);
         </details>
         <details class="reveal">
           <summary>Serve para o meu tipo de negócio?</summary>
-          <p>Restaurante, pizzaria, lanchonete, hamburgueria, café ou marmitaria: se você tem pratos que merecem ser vistos, o VR Cardápio mostra. Chame no WhatsApp e a gente conversa sobre o seu cardápio.</p>
+          <p>Restaurante, pizzaria, lanchonete, hamburgueria, café ou marmitaria: se você tem pratos que merecem ser vistos, o VR Cardápio mostra. Fale com a VR Web e a gente conversa sobre o seu cardápio.</p>
         </details>
         <details class="reveal">
           <summary>Como eu começo?</summary>
-          <p>Veja a demonstração, depois chame no WhatsApp. A gente entende o seu cardápio e monta a experiência com os seus pratos.</p>
+          <p>Veja as demonstrações — a do prato em realidade aumentada e, se você tem pizzaria, a do pedido meio a meio. Depois fale com a VR Web: a gente entende o seu cardápio e monta a experiência com os seus pratos.</p>
         </details>
       </div>
     </div>
@@ -375,11 +397,10 @@ var CONFIG = {
       a.href = "https://wa.me/" + numero + "?text=" + encodeURIComponent(CONFIG.WHATSAPP_TEXTO);
       a.target = "_blank";
     } else {
-      a.href = "#";
-      a.addEventListener("click", function (e) {
-        e.preventDefault();
-        avisa("WhatsApp ainda não configurado nesta página. Enquanto isso, veja a demo em RA — leva menos de um minuto.");
-      });
+      /* Sem numero configurado o botao some: cliente nao pode cair
+         num aviso de pagina inacabada. Preencha WHATSAPP_NUMERO no
+         CONFIG (ou passe ?whatsapp=55DDDNUMERO no link) e ele volta. */
+      document.body.classList.add("sem-whats");
     }
   });
 
