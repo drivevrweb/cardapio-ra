@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VR Cardápio — Seu prato na mesa do cliente, antes do pedido</title>
+<meta name="description" content="Cardápio digital com realidade aumentada: o cliente aponta o celular e vê o prato em tamanho real sobre a mesa. Sem aplicativo, direto no navegador. Veja a demonstração.">
+<meta name="theme-color" content="#140b06">
+<meta property="og:type" content="website">
+<meta property="og:title" content="VR Cardápio — Seu prato na mesa do cliente, antes do pedido">
+<meta property="og:description" content="O cliente aponta o celular e vê o prato em realidade aumentada sobre a mesa. Sem app. Veja a demo ao vivo.">
+<meta property="og:url" content="https://cardapio-ra.vrweb.com.br/captura.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff6a00'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='26' font-weight='900' fill='white' text-anchor='middle'%3EVR%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#140b06; --bg2:#201006; --card:#2a1608; --line:rgba(255,180,110,.16);
+  --txt:#fff7ee; --muted:#e8cdb4; --orange:#ff6a00; --amber:#ffb020; --red:#e83a1e;
+  --green:#22c15e; --radius:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--txt);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+.glow{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none;opacity:.55}
+
+/* topo */
+header{position:absolute;inset:0 0 auto;z-index:5;padding:20px 0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.02em}
+.logo-mark{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,var(--amber),var(--orange) 55%,var(--red));display:grid;place-items:center;font-size:15px;color:#fff;box-shadow:0 8px 24px rgba(255,106,0,.45)}
+.logo small{display:block;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.top-cta{font-size:14px;font-weight:800;padding:10px 16px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.05)}
+.top-cta:active{transform:scale(.97)}
+
+/* hero */
+.hero{position:relative;padding:118px 0 64px;background:radial-gradient(900px 520px at 85% -10%,rgba(255,106,0,.32),transparent 60%),radial-gradient(700px 500px at -10% 30%,rgba(232,58,30,.20),transparent 60%),linear-gradient(180deg,var(--bg2),var(--bg))}
+.hero-grid{display:grid;gap:44px}
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#ffd9ae;background:rgba(255,106,0,.14);border:1px solid rgba(255,150,60,.35);padding:8px 14px;border-radius:999px}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 0 rgba(255,176,32,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(255,176,32,0)}100%{box-shadow:0 0 0 0 rgba(255,176,32,0)}}
+h1{font-size:clamp(38px,9.5vw,68px);line-height:1.04;letter-spacing:-.02em;font-weight:900;margin:20px 0 16px}
+h1 .hl{background:linear-gradient(92deg,var(--amber),var(--orange) 55%,#ff4d2e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(17px,4.4vw,20px);color:var(--muted);max-width:34em}
+.lead strong{color:var(--txt)}
+.ctas{display:grid;gap:12px;margin:30px 0 18px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;font-weight:900;font-size:17px;padding:17px 22px;border-radius:16px;border:0;cursor:pointer;text-align:center;transition:transform .15s,box-shadow .15s}
+.btn:active{transform:scale(.98)}
+.btn-demo{background:linear-gradient(92deg,var(--orange),#ff4d2e);color:#fff;box-shadow:0 14px 34px rgba(255,90,0,.40)}
+.btn-whats{background:var(--green);color:#06280f;box-shadow:0 14px 34px rgba(34,193,94,.28)}
+.btn svg{width:22px;height:22px;flex:none}
+.micro{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13.5px;color:var(--muted);font-weight:600}
+.micro span{display:inline-flex;align-items:center;gap:6px}
+.micro svg{width:15px;height:15px;color:var(--amber)}
+
+/* celular */
+.phone-wrap{position:relative;display:grid;place-items:center}
+.phone{width:min(320px,84vw);aspect-ratio:9/18.6;background:#0d0704;border:1px solid rgba(255,190,130,.28);border-radius:42px;padding:12px;box-shadow:0 40px 90px rgba(0,0,0,.6),0 0 0 8px rgba(255,255,255,.03);transform:rotate(2.5deg)}
+.screen{height:100%;border-radius:32px;overflow:hidden;position:relative;background:linear-gradient(180deg,#3a1c07 0%,#241105 46%,#160a03 100%);display:flex;flex-direction:column}
+.screen::after{content:"";position:absolute;inset:auto -20% -12% -20%;height:46%;background:radial-gradient(closest-side,rgba(255,140,30,.5),transparent);filter:blur(6px)}
+.notch{width:96px;height:22px;background:#0d0704;border-radius:0 0 14px 14px;margin:0 auto;position:relative;z-index:3}
+.screen-head{padding:14px 18px 4px;position:relative;z-index:2}
+.screen-head small{font-size:10.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#ffc98f}
+.screen-head h3{font-size:21px;line-height:1.15;margin-top:3px}
+.plate-zone{flex:1;display:grid;place-items:center;position:relative;z-index:2;padding:8px}
+.ring{position:absolute;width:78%;aspect-ratio:1;border:2px dashed rgba(255,190,120,.55);border-radius:50%;animation:spin 26s linear infinite}
+.ring::before,.ring::after{content:"";position:absolute;width:12px;height:12px;border-radius:3px;background:var(--amber);top:-6px;left:50%}
+.ring::after{top:auto;bottom:-6px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.plate{width:68%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 42%,#fff8ec 0 34%,#f3e2c8 55%,#d9bd93 78%,#b98f5c 100%);box-shadow:0 26px 44px rgba(0,0,0,.55),inset 0 -10px 22px rgba(120,70,20,.35);display:grid;place-items:center;animation:float 4.5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-9px)}}
+.burger{width:62%;filter:drop-shadow(0 12px 14px rgba(0,0,0,.35))}
+.chip{position:absolute;z-index:3;font-size:11.5px;font-weight:800;background:rgba(20,10,4,.82);border:1px solid rgba(255,190,130,.4);padding:7px 11px;border-radius:999px;backdrop-filter:blur(4px)}
+.chip-a{top:16%;right:4%}
+.chip-b{bottom:19%;left:3%}
+.screen-foot{position:relative;z-index:2;padding:0 18px 20px}
+.screen-foot .fake-btn{background:linear-gradient(92deg,var(--orange),#ff4d2e);text-align:center;font-weight:900;padding:14px;border-radius:14px;font-size:15px}
+.screen-foot p{text-align:center;font-size:11.5px;color:#e9c9a8;margin-top:9px}
+.float-card{position:absolute;z-index:4;background:rgba(42,22,8,.92);border:1px solid var(--line);border-radius:16px;padding:12px 15px;font-size:13px;font-weight:700;box-shadow:0 18px 40px rgba(0,0,0,.45);backdrop-filter:blur(6px)}
+.float-card b{color:var(--amber)}
+.fc-a{top:6%;left:0;transform:rotate(-3deg)}
+.fc-b{bottom:7%;right:0;transform:rotate(2deg)}
+
+/* secoes */
+section{padding:64px 0}
+.kicker{font-size:12.5px;font-weight:900;letter-spacing:.18em;text-transform:uppercase;color:var(--amber)}
+h2{font-size:clamp(28px,6.8vw,44px);line-height:1.12;letter-spacing:-.015em;font-weight:900;margin:12px 0 12px;max-width:18em}
+.sub{color:var(--muted);font-size:17px;max-width:38em}
+.steps{display:grid;gap:16px;margin-top:36px}
+.step{background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));border:1px solid var(--line);border-radius:var(--radius);padding:26px 24px;position:relative}
+.step-num{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-weight:900;font-size:19px;color:#fff;background:linear-gradient(135deg,var(--amber),var(--orange) 60%,var(--red));box-shadow:0 10px 24px rgba(255,106,0,.35);margin-bottom:16px}
+.step h3{font-size:20px;margin-bottom:7px}
+.step p{color:var(--muted);font-size:15.5px}
+.step p strong{color:var(--txt)}
+
+.para{background:linear-gradient(180deg,transparent,rgba(255,106,0,.06),transparent)}
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.tag{font-weight:800;font-size:15px;padding:12px 18px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04)}
+.benefits{display:grid;gap:16px;margin-top:36px}
+.benefit{display:flex;gap:16px;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.benefit .ico{flex:none;width:48px;height:48px;border-radius:14px;background:rgba(255,106,0,.15);border:1px solid rgba(255,150,60,.3);display:grid;place-items:center}
+.benefit .ico svg{width:24px;height:24px;color:var(--amber)}
+.benefit h3{font-size:18px;margin-bottom:5px}
+.benefit p{color:var(--muted);font-size:15px}
+
+.faq{display:grid;gap:12px;margin-top:32px}
+details{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+summary{font-weight:800;font-size:16.5px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:14px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--amber);font-size:22px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);margin-top:10px;font-size:15px}
+
+.final{position:relative;text-align:center;background:radial-gradient(700px 420px at 50% 0%,rgba(255,106,0,.28),transparent 65%);border-top:1px solid var(--line)}
+.final h2{margin-inline:auto}
+.final .sub{margin-inline:auto}
+.final .ctas{max-width:520px;margin:32px auto 0}
+footer{padding:34px 0 110px;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px}
+.foot{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;justify-content:space-between}
+
+/* barra fixa mobile */
+.sticky{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:20;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px;background:rgba(24,12,5,.9);border:1px solid var(--line);border-radius:20px;backdrop-filter:blur(12px);box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.sticky .btn{padding:14px 10px;font-size:15px;border-radius:13px}
+.toast{position:fixed;left:50%;bottom:104px;transform:translate(-50%,16px);z-index:30;background:#fff7ee;color:#2a1608;font-weight:800;font-size:14px;padding:13px 18px;border-radius:14px;box-shadow:0 18px 44px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:.25s;max-width:min(92vw,440px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s,transform .6s}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+@media (min-width:760px){
+  .ctas{grid-template-columns:1fr 1fr;max-width:600px}
+  .final .ctas{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:repeat(3,1fr)}
+  .benefits{grid-template-columns:1fr 1fr}
+  footer{padding-bottom:40px}
+  .sticky{display:none}
+}
+@media (min-width:980px){
+  .hero{padding:150px 0 90px}
+  .hero-grid{grid-template-columns:1.08fr .92fr;align-items:center}
+  section{padding:88px 0}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap top">
+    <a class="logo" href="#topo" aria-label="VR Cardápio">
+      <span class="logo-mark">VR</span>
+      <span>VR Cardápio<small>por VR Web</small></span>
+    </a>
+    <a class="top-cta" data-demo href="https://cardapio-ra.vrweb.com.br/">Ver a demo</a>
+  </div>
+</header>
+
+<main id="topo">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="badge"><i></i> Cardápio em realidade aumentada</span>
+        <h1>Seu prato na mesa do cliente, <span class="hl">antes do pedido.</span></h1>
+        <p class="lead">Com o <strong>VR Cardápio</strong>, o cliente aponta o celular para a mesa e vê o prato em <strong>tamanho real, em 3D</strong> — sem baixar aplicativo, direto no navegador. Ele decide com os olhos. Você vende a experiência junto com a comida.</p>
+        <div class="ctas">
+          <a class="btn btn-demo" data-demo href="https://cardapio-ra.vrweb.com.br/">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v10l9 5 9-5V7l-9-5Z"/><path d="M3 7l9 5 9-5"/><path d="M12 12v10"/></svg>
+            Ver a demo em RA
+          </a>
+          <a class="btn btn-whats" data-whats href="#" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
+            Falar no WhatsApp
+          </a>
+        </div>
+        <div class="micro">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Sem baixar app</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Funciona no celular do cliente</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>QR Code na mesa</span>
+        </div>
+      </div>
+
+      <div class="phone-wrap" aria-hidden="true">
+        <div class="float-card fc-a">Prato em <b>tamanho real</b><br>sobre a mesa</div>
+        <div class="phone">
+          <div class="screen">
+            <div class="notch"></div>
+            <div class="screen-head">
+              <small>Realidade aumentada</small>
+              <h3>Veja antes<br>de pedir</h3>
+            </div>
+            <div class="plate-zone">
+              <div class="ring"></div>
+              <span class="chip chip-a">Gire e aproxime</span>
+              <div class="plate">
+                <svg class="burger" viewBox="0 0 200 150">
+                  <path d="M22 62c4-30 36-48 78-48s74 18 78 48c1 8-5 12-14 12H36c-9 0-15-4-14-12Z" fill="#f2a541"/>
+                  <ellipse cx="62" cy="38" rx="7" ry="4" fill="#ffe3ae" transform="rotate(-18 62 38)"/>
+                  <ellipse cx="100" cy="30" rx="7" ry="4" fill="#ffe3ae" transform="rotate(8 100 30)"/>
+                  <ellipse cx="138" cy="40" rx="7" ry="4" fill="#ffe3ae" transform="rotate(20 138 40)"/>
+                  <path d="M18 78c14-9 24 6 38-2s22 7 36 0 22 7 36 0 24 7 38-1 16 4 26 1l-3 12H22l-4-10Z" fill="#57b93c"/>
+                  <path d="M30 92h140l-14 16-18-12-20 14-20-13-20 13-18-12-16 12-14-18Z" fill="#ffb020"/>
+                  <rect x="26" y="104" width="148" height="17" rx="8" fill="#7a3b16"/>
+                  <path d="M28 124h144c0 13-12 22-30 22H58c-18 0-30-9-30-22Z" fill="#e08a2e"/>
+                </svg>
+              </div>
+              <span class="chip chip-b">Direto no navegador</span>
+            </div>
+            <div class="screen-foot">
+              <div class="fake-btn">Ver na minha mesa</div>
+              <p>Aponte a câmera e o prato aparece</p>
+            </div>
+          </div>
+        </div>
+        <div class="float-card fc-b">Sem app.<br><b>Só apontar e ver.</b></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMO FUNCIONA -->
+  <section id="como-funciona">
+    <div class="wrap">
+      <p class="kicker reveal">Como funciona</p>
+      <h2 class="reveal">Três passos entre o cliente e o prato.</h2>
+      <p class="sub reveal">Nada de cardápio de papel desatualizado nem foto que não faz jus à comida. A experiência acontece na mesa, no celular que o cliente já tem na mão.</p>
+      <div class="steps">
+        <article class="step reveal">
+          <div class="step-num">1</div>
+          <h3>Ele escaneia o QR Code</h3>
+          <p>Um QR Code na mesa, no balcão ou na vitrine abre o cardápio na hora. <strong>Sem baixar aplicativo</strong> e sem cadastro para começar a olhar.</p>
+        </article>
+        <article class="step reveal">
+          <div class="step-num">2</div>
+          <h3>O prato aparece na mesa</h3>
+          <p>Ele escolhe o item, aponta a câmera e vê o prato em <strong>realidade aumentada, em tamanho real</strong> sobre a mesa — pode girar, aproximar e mostrar para quem está junto.</p>
+        </article>
+        <article class="step reveal">
+          <div class="step-num">3</div>
+          <h3>Ele pede com certeza</h3>
+          <p>Quem viu o prato de verdade decide mais rápido e com menos dúvida. E o seu cardápio fica <strong>sempre atualizado</strong>, sem reimprimir nada.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARA QUEM -->
+  <section class="para">
+    <div class="wrap">
+      <p class="kicker reveal">Para quem é</p>
+      <h2 class="reveal">Feito para quem vende comida — e quer ser lembrado.</h2>
+      <p class="sub reveal">Se o seu prato impressiona quando chega à mesa, ele pode impressionar antes: na tela do cliente, ainda na hora de escolher.</p>
+      <div class="tags reveal">
+        <span class="tag">Restaurantes</span>
+        <span class="tag">Pizzarias</span>
+        <span class="tag">Lanchonetes</span>
+        <span class="tag">Hamburguerias</span>
+        <span class="tag">Docerias e cafés</span>
+        <span class="tag">Marmitarias</span>
+      </div>
+      <div class="benefits">
+        <article class="benefit reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></div>
+          <div><h3>O cliente vê o que vai receber</h3><p>Tamanho, apresentação e vontade de comer — tudo antes do pedido, sem depender só de foto e descrição.</p></div>
+        </article>
+        <article class="benefit reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18.5h2"/></svg></div>
+          <div><h3>Zero atrito para usar</h3><p>Roda no navegador do celular. O cliente não instala nada, não cria conta e não espera — escaneou, viu.</p></div>
+        </article>
+        <article class="benefit reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg></div>
+          <div><h3>Cardápio sempre em dia</h3><p>Prato novo, item esgotado ou promoção do dia entram no cardápio digital sem reimpressão e sem rasura.</p></div>
+        </article>
+        <article class="benefit reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.4L12 15l-1.9-4.6L5.5 9l4.6-1.4L12 3Z"/><path d="M19 15l.8 2L22 17.8l-2.2.8L19 20.6l-.8-2L16 17.8l2.2-.8L19 15Z"/></svg></div>
+          <div><h3>Uma experiência que o cliente mostra</h3><p>Prato flutuando na mesa vira foto, vídeo e conversa — o seu restaurante sendo divulgado por quem está sentado nele.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section>
+    <div class="wrap">
+      <p class="kicker reveal">Perguntas rápidas</p>
+      <h2 class="reveal">Antes de você perguntar.</h2>
+      <div class="faq">
+        <details class="reveal">
+          <summary>O cliente precisa baixar algum aplicativo?</summary>
+          <p>Não. O VR Cardápio abre direto no navegador do celular, a partir do QR Code. É só escanear e ver o prato em realidade aumentada.</p>
+        </details>
+        <details class="reveal">
+          <summary>Funciona em qualquer celular?</summary>
+          <p>A demonstração roda nos navegadores atuais de celulares Android e iPhone com suporte a realidade aumentada. Abra a demo no seu aparelho e veja funcionando na sua mesa.</p>
+        </details>
+        <details class="reveal">
+          <summary>Serve para o meu tipo de negócio?</summary>
+          <p>Restaurante, pizzaria, lanchonete, hamburgueria, café ou marmitaria: se você tem pratos que merecem ser vistos, o VR Cardápio mostra. Chame no WhatsApp e a gente conversa sobre o seu cardápio.</p>
+        </details>
+        <details class="reveal">
+          <summary>Como eu começo?</summary>
+          <p>Veja a demonstração, depois chame no WhatsApp. A gente entende o seu cardápio e monta a experiência com os seus pratos.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL -->
+  <section class="final">
+    <div class="wrap">
+      <p class="kicker reveal">Veja com os próprios olhos</p>
+      <h2 class="reveal">Aponte o celular. O prato aparece.</h2>
+      <p class="sub reveal">A demonstração leva menos de um minuto — e é exatamente o que o seu cliente vai viver na mesa.</p>
+      <div class="ctas reveal">
+        <a class="btn btn-demo" data-demo href="https://cardapio-ra.vrweb.com.br/">Abrir a demo em RA</a>
+        <a class="btn btn-whats" data-whats href="#" rel="noopener">Quero para o meu negócio</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span><strong>VR Cardápio</strong> — um produto VR Web</span>
+    <span>Cardápio digital com realidade aumentada para restaurantes e lanchonetes.</span>
+  </div>
+</footer>
+
+<nav class="sticky" aria-label="Ações rápidas">
+  <a class="btn btn-demo" data-demo href="https://cardapio-ra.vrweb.com.br/">Ver a demo</a>
+  <a class="btn btn-whats" data-whats href="#" rel="noopener">WhatsApp</a>
+</nav>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ============================================================
+   CONFIGURAÇÃO — edite aqui
+   WHATSAPP_NUMERO: número que recebe as mensagens, só dígitos,
+   com DDI + DDD. Ex.: "5514999999999". Deixe "" enquanto não
+   houver número definido: o botão avisa em vez de abrir link
+   quebrado. Também dá para passar o número no próprio link da
+   página, sem editar o arquivo:
+   captura.html?whatsapp=5514999999999
+   (útil para o Buda mandar o link já pronto no WhatsApp)
+   ============================================================ */
+var CONFIG = {
+  WHATSAPP_NUMERO: "",
+  WHATSAPP_TEXTO: "Olá! Vi a página do VR Cardápio e quero saber como funciona para o meu restaurante/lanchonete. Pode me passar mais informações?",
+  DEMO_URL: "https://cardapio-ra.vrweb.com.br/"
+};
+
+(function () {
+  var params = new URLSearchParams(location.search);
+
+  /* Repassa UTMs do anúncio para a demo (medir origem do clique) */
+  var demo = new URL(CONFIG.DEMO_URL);
+  ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"].forEach(function (k) {
+    if (params.get(k)) demo.searchParams.set(k, params.get(k));
+  });
+  document.querySelectorAll("[data-demo]").forEach(function (a) { a.href = demo.toString(); });
+
+  /* WhatsApp: número do link (?whatsapp=) tem prioridade sobre o CONFIG */
+  var numero = (params.get("whatsapp") || CONFIG.WHATSAPP_NUMERO || "").replace(/\D/g, "");
+  var toast = document.getElementById("toast");
+  var toastTimer;
+  function avisa(msg) {
+    toast.textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove("show"); }, 4200);
+  }
+
+  document.querySelectorAll("[data-whats]").forEach(function (a) {
+    if (numero.length >= 12) {
+      a.href = "https://wa.me/" + numero + "?text=" + encodeURIComponent(CONFIG.WHATSAPP_TEXTO);
+      a.target = "_blank";
+    } else {
+      a.href = "#";
+      a.addEventListener("click", function (e) {
+        e.preventDefault();
+        avisa("WhatsApp ainda não configurado nesta página. Enquanto isso, veja a demo em RA — leva menos de um minuto.");
+      });
+    }
+  });
+
+  /* Animação de entrada das seções */
+  var io = ("IntersectionObserver" in window) ? new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+    });
+  }, { threshold: 0.12 }) : null;
+  document.querySelectorAll(".reveal").forEach(function (el) {
+    if (io) io.observe(el); else el.classList.add("in");
+  });
+})();
+</script>
+</body>
+</html>
